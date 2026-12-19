@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>방전관과 분광기 · 용산고 지구과학실</title>
+<meta name="description" content="고전압 방전관 전원장치를 안전하게 다루고, CD 분광기로 원소의 선 스펙트럼을 관찰해요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="home" href="https://taek31231.github.io/virtual_earth_science_lab/" title="지구과학실 첫 화면으로">🏫 지구과학실</a>
+  <h1>3모둠 · 방전관과 분광기</h1>
+  <p class="now"><b>지금 할 일</b> <span id="now"></span></p>
+  <button id="recordBtn" class="btn">📋 관찰 기록 <span id="recCount" class="badge">0/6</span></button>
+</header>
+<main id="stage" class="stage">
+  <div id="scene" class="scene"></div>
+  <aside id="mission" class="mission"></aside>
+
+  <!-- 분광기로 보기 -->
+  <section id="view" class="overlay view" hidden aria-label="분광기로 보기">
+    <div class="vMain">
+      <canvas id="specCv" width="960" height="720"></canvas>
+      <p id="vMsg" class="vMsg"></p>
+    </div>
+    <div class="vSide">
+      <h2>🔭 CD 분광기로 보기</h2>
+      <p class="vTube" id="vTube"></p>
+      <label class="ctl">분광기 방향 <output id="angOut"></output>
+        <input id="ang" type="range" min="-90" max="90" step="1" value="40"></label>
+      <p class="hintS">슬릿을 방전관과 나란하게(세로) 맞춰요.</p>
+      <label class="ctl">방전관까지 거리 <output id="distOut"></output>
+        <input id="dist" type="range" min="4" max="100" step="1" value="60"></label>
+      <label class="chk"><input id="scaleChk" type="checkbox"> 파장 눈금 보기</label>
+      <h3>내가 표시한 선 <small>(밝은 선을 눌러요)</small></h3>
+      <div id="marks" class="marks"></div>
+      <div class="camBox">
+        <label class="ctl">디벗 카메라 배율
+          <select id="zoom"><option value="1">1.0배</option><option value="1.5">1.5배</option><option value="2">2.0배</option></select></label>
+        <button id="shoot" class="btn primary">📷 디벗으로 찍기</button>
+      </div>
+      <button id="closeView" class="btn">← 실험대로</button>
+    </div>
+    <div id="flash" class="flash"></div>
+  </section>
+
+  <!-- 관찰 기록 -->
+  <section id="record" class="overlay record" hidden aria-label="관찰 기록">
+    <div class="recHead">
+      <h2>📋 관찰 기록</h2>
+      <a class="btn" id="eoLink" target="_blank" rel="noopener">원소의 기원 · 사진 분석 ↗</a>
+      <button id="closeRec" class="btn">닫기 ✕</button>
+    </div>
+    <div id="recBody"></div>
+  </section>
+
+  <section id="result" class="overlay result" hidden></section>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
