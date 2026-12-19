@@ -3,6 +3,9 @@ import { GASES, KNOWN, TUBES, ELEMENT_ORIGIN } from './data.js';
 import { SCENE_SVG } from './scene.js';
 import { renderSpectrum, lamAt, photoCanvas, wlRGB, distFactor } from './spectrum.js';
 import { toast } from './toast.js';
+import { phoneDock } from './phone.js';
+
+phoneDock(['#mission']);   // 휴대폰: 할 일 패널을 그림 아래로
 
 const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

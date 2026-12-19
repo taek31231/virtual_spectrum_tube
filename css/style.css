@@ -108,3 +108,32 @@ button, select { font:inherit; color:inherit; }
 .toast button { pointer-events:auto; cursor:pointer; position:absolute; right:8px; top:6px; background:rgba(255,255,255,.2); border:0; color:#fff; border-radius:6px; width:24px; height:24px; padding:0; }
 @keyframes pop { from { transform:translateY(-8px); opacity:0; } }
 body.ovl .toasts { top:auto; bottom:3%; flex-direction:column-reverse; }
+
+/* ---------- 휴대폰 화면 (js/phone.js 가 <html class="phone"> 을 붙임) ---------- */
+html.phone body { height:auto; min-height:100%; }
+html.phone .topbar { height:auto; min-height:var(--tb); flex-wrap:wrap; gap:6px 8px; padding:6px 8px; }
+html.phone .topbar h1 { display:none; }
+html.phone .topbar .now { order:3; flex-basis:100%; margin:0; white-space:normal; font-size:14px; line-height:1.5; }
+html.phone #recordBtn { margin-left:auto; }
+html.phone .dock { display:flex; flex-direction:column; gap:10px; padding:10px; font-size:15px; }
+html.phone .dock > * { position:relative; inset:auto; transform:none; width:auto; max-width:none; box-shadow:0 2px 10px rgba(0,0,0,.12); }
+html.phone .mission li { padding:.35em 0; }
+html.phone .overlay { position:fixed; inset:0; z-index:10; overflow:auto; font-size:15px; }
+html.phone .view { display:block; }
+html.phone .vMain { padding:8px; }
+html.phone #specCv { width:100%; height:auto; }
+html.phone .vSide { padding:.9em; }
+html.phone .record { padding:.8em; }
+html.phone .recHead { flex-wrap:wrap; }
+html.phone #recBody { overflow-x:auto; }
+html.phone .recGrid { grid-template-columns:1fr; }
+html.phone .refs { position:static; }
+html.phone .resBox { width:94%; padding:1em; }
+html.phone .toasts, html.phone body.ovl .toasts { position:fixed; top:auto; bottom:12px; left:50%; transform:translateX(-50%); width:94%; z-index:20; font-size:14px; flex-direction:column-reverse; }
+@media (orientation: landscape) {
+  html.phone .view { display:grid; grid-template-columns:1fr 42%; height:100%; overflow:hidden; }
+  html.phone .vMain { height:100%; }
+  html.phone #specCv { height:100%; width:auto; }
+  html.phone .vSide { overflow:auto; }
+}
+@media (orientation: landscape) { html.phone .toasts, html.phone body.ovl .toasts { width:min(94%, 480px); left:auto; right:10px; transform:none; } }
